@@ -1,6 +1,7 @@
 -- Grupa IAS_MK_pn_14:15_03
 -- Członkowie: Krzysztof Kata 254776, Patryk Nagórka 254825, Jakub Żmijowski 254919
 
+-- MS SQL Server
 
 -- Przygotowanie stanu do wykonania poleceń nr 8
 USE master; 
