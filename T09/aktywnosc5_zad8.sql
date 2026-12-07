@@ -54,3 +54,28 @@ DELETE FROM dbo.jobs
 WHERE job_id = 'TEST';
 
 -- Komunikat błędu:The DELETE permission was denied on the object 'jobs', database 'hr', schema 'dbo'.
+
+
+
+-- Postgres
+
+-- Przygotowanie stanu do wykonania poleceń nr 8
+CREATE ROLE new_group NOLOGIN;
+CREATE ROLE new_user2 LOGIN;
+GRANT new_group TO new_user2;
+ALTER ROLE new_user2 WITH PASSWORD 'new_password2';
+
+SET ROLE new_user2;
+RESET ROLE; --(żeby moc nadać uprawnienia)
+
+-- Właściwe zadanie 8.1, 8.2 i 8.3
+-- 8.1. Jako new_user2 spróbuj wyświetlić wszystkie kraje.
+-- 8.2. Nadaj grupie użytkowników new_group uprawnienia do wyświetlania krajów.
+-- 8.3. Jako new_user2 wyświetl wszystkie kraje.
+
+SELECT * FROM countries;
+-- Komunikat błędu: permission denied for table countries 
+
+GRANT SELECT ON TABLE countries TO new_group;
+
+SELECT * FROM countries;
