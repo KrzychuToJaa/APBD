@@ -63,24 +63,7 @@
 
 ### Zadanie 3
 
-1. Przygotuj skrypt nr 1:
-
-   - Rozpocznij transakcję.
-   - Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
-   - Wstrzymaj wykonanie skryptu na 15 sekund.
-   - Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
-   - Zatwierdź transakcję.
-
-2. Przygotuj skrypt nr 2:
-
-   - Rozpocznij transakcję.
-   - Dodaj nowego pracownika, który został zatrudniony 1 grudnia 2026 roku.
-   - Zatwierdź transakcję.
-
-3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2.
-4. Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
-5. Jakie zjawisko zaprezentowano w tym zadaniu?
-6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+![Zad3 SQL](zadanie-3/Zad3-SQL.md)
 
 ### Zadanie 4
 
