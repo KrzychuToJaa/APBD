@@ -100,8 +100,8 @@
    ```
 
 
-3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2.
-![Wynik 1](zadanie-3/zdjecia/screen1sql.png)
+3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2.<br>
+![Wynik 1](zadanie-3/zdjecia/screen1sql.png)<br>
 ![Wynik 2](zadanie-3/zdjecia/screen2sql.png)
 
 
@@ -114,11 +114,11 @@
 ![Wynik 3](zadanie-3/zdjecia/screen3sql.png)
 
 
-5. Jakie zjawisko zaprezentowano w tym zadaniu?
+5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 W tym zadaniu zaprezentowno tak zwany "Phantom read", który polega na tym że w trakcie jednej tranzakcji dwa takie same zapytania zwracają różne wyniki, bo dane w trakcie zostają zmienione przez inną tranzakcję.
 
 
-6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?<br>
 Na poziomie "SNAPSHOT ISOLATION".
 
 
@@ -193,16 +193,16 @@ Na poziomie "SNAPSHOT ISOLATION".
     
 
 3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2 w ramach dwóch różnych sesji.
-4. Poczekaj, aż zostanie wyświetlony odpowiedni komunikat.
-![Wynik 1](zadanie-6/zdjecia/screen1sql.png)
+4. Poczekaj, aż zostanie wyświetlony odpowiedni komunikat.<br>
+![Wynik 1](zadanie-6/zdjecia/screen1sql.png)<br>
 ![Wynik 2](zadanie-6/zdjecia/screen2sql.png)
 
 
-5. Jakie zjawisko zaprezentowano w tym zadaniu?
+5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 W tym zadaniu zaprezentowano zakleszczenie (deadlock), polega na tym że conajmniej 2 tranzakcje blokują sobie zasoby, które są wymagane do ich zakończenia przez co oczekuja na ich zwolnienie w nieskończoność. W tym przypadku SQL server przerwał to wycofując drugą tranzakcję.
 
 
-6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?<br>
 Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie rozwiązuje tego problemu.
 
 ## PostgreSQL
@@ -298,10 +298,10 @@ Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie
 ```
 ![Wynik 4](zadanie-3/zdjecia/screen4postgre.png)
 
-9. Jakie zjawisko zaprezentowano w tym zadaniu?
+9. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 W tym zadaniu zaprezentowno tak zwany "Phantom read", który polega na tym że w trakcie jednej tranzakcji dwa takie same zapytania zwracają różne wyniki, bo dane w trakcie zostają zmienione przez inną tranzakcję.
 
-10. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+10. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?<br>
 Na poziomie "REPEATABLE READ".
 
 ### Zadanie 4
@@ -378,8 +378,8 @@ Na poziomie "REPEATABLE READ".
 ![Wynik 1](zadanie-6/zdjecia/screen1postgre.png)
 ![Wynik 2](zadanie-6/zdjecia/screen2postgre.png)
 
-5. Jakie zjawisko zaprezentowano w tym zadaniu?
+5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 W tym zadaniu zaprezentowano zakleszczenie (deadlock), polega na tym że conajmniej 2 tranzakcje blokują sobie zasoby, które są wymagane do ich zakończenia przez co oczekuja na ich zwolnienie w nieskończoność. W tym przypadku SQL server przerwał to wycofując drugą tranzakcję.
 
-6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?<br>
 Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie rozwiązuje tego problemu.
