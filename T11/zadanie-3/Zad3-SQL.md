@@ -41,6 +41,11 @@
 
 
 4. Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
+   ```sql
+      SELECT e.employee_id, e.first_name, e.last_name 
+      FROM employees e
+      WHERE MONTH(e.hire_date) = 12;
+   ```
 ![Wynik 3](zdjecia/screen3sql.png)
 
 
