@@ -63,7 +63,7 @@
 
 ### Zadanie 3
 
-![Zad3 SQL](zadanie-3/Zad3-SQL.md)
+::include{file=zadanie-3/Zad3-SQL.md}
 
 ### Zadanie 4
 
