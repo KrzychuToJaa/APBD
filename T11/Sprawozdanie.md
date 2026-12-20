@@ -56,7 +56,7 @@ SELECT @salary AS salary;
 COMMIT;
 ```
 
-![SQL Server, sesja 1 - 23 000 zł](zadanie-1/zdjecia/sql-server-sesja-1.png)
+![](zadanie-1/zdjecia/sql-server-sesja-1.png)
 
 **Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
 
@@ -73,7 +73,7 @@ SELECT @salary AS salary;
 COMMIT;
 ```
 
-![SQL Server, sesja 2 - 22 000 zł](zadanie-1/zdjecia/sql-server-sesja-2.png)
+![](zadanie-1/zdjecia/sql-server-sesja-2.png)
 
 **Odczyt po obu skryptach**
 
@@ -81,7 +81,7 @@ COMMIT;
 SELECT salary FROM employees WHERE employee_id = 100;
 ```
 
-![SQL Server, końcowa pensja - 23 000 zł](zadanie-1/zdjecia/sql-server-wynik.png)
+![](zadanie-1/zdjecia/sql-server-wynik.png)
 
 **Odpowiedź**
 
@@ -121,7 +121,7 @@ SELECT salary FROM employees WHERE employee_id = 100;
 COMMIT;
 ```
 
-![SQL Server, sesja 1 - pierwszy odczyt 23 000 zł, drugi 24 000 zł](zadanie-2/zdjecia/sql-server-sesja-1.png)
+![](zadanie-2/zdjecia/sql-server-sesja-1.png)
 
 **Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
 
@@ -134,7 +134,7 @@ UPDATE employees SET salary = salary + 1000 WHERE employee_id = 100;
 COMMIT;
 ```
 
-![SQL Server, sesja 2 - komunikat o aktualizacji jednego wiersza](zadanie-2/zdjecia/sql-server-sesja-2.png)
+![](zadanie-2/zdjecia/sql-server-sesja-2.png)
 
 **Odczyt po obu skryptach**
 
@@ -142,7 +142,7 @@ COMMIT;
 SELECT salary FROM employees WHERE employee_id = 100;
 ```
 
-![SQL Server, odczyt końcowy - 24 000 zł](zadanie-2/zdjecia/sql-server-wynik.png)
+![](zadanie-2/zdjecia/sql-server-wynik.png)
 
 **Odpowiedź**
 
@@ -188,8 +188,8 @@ Niepowtarzalny odczyt. W tej samej transakcji pierwszy odczyt zwrócił 23 000 z
 
 
 3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2.<br>
-![Wynik 1](zadanie-3/zdjecia/screen1sql.png)<br>
-![Wynik 2](zadanie-3/zdjecia/screen2sql.png)
+![](zadanie-3/zdjecia/screen1sql.png)<br>
+![](zadanie-3/zdjecia/screen2sql.png)
 
 
 4. Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
@@ -198,7 +198,7 @@ Niepowtarzalny odczyt. W tej samej transakcji pierwszy odczyt zwrócił 23 000 z
       FROM employees e
       WHERE MONTH(e.hire_date) = 12;
    ```
-![Wynik 3](zadanie-3/zdjecia/screen3sql.png)
+![](zadanie-3/zdjecia/screen3sql.png)
 
 
 5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
@@ -264,11 +264,11 @@ ROLLBACK;
 
 **Wyniki**
 
-![Lista blokad w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt4.png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt4.png)
 
-![Wykonanie operacji podwyższenia pensji pracowników w sesji nr 2](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt7.png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt7.png)
 
-![Komunikat w sesji nr 2 po zatwierdzeniu transakcji w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt8(sesja_nr2).png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt8(sesja_nr2).png)
 
 **Odpowiedź**
 
@@ -329,11 +329,11 @@ COMMIT;
 
 **Wyniki**
 
-![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt4.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt4.png)
 
-![Wykonanie polecenia wyświetlenie pracowników w sesji 2](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt7.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt7.png)
 
-![Wyświetlenie pracowników w sesji nr 2 po wycofaniu transakcji w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt8(sesja_nr2).png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt8(sesja_nr2).png)
 
 **Odpowiedź**
 
@@ -383,8 +383,8 @@ Odczyt w sesji 2 wykonał się po wycofaniu transakcji w sesji 1 (punkt 8), gdy 
 
 3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2 w ramach dwóch różnych sesji.
 4. Poczekaj, aż zostanie wyświetlony odpowiedni komunikat.<br>
-![Wynik 1](zadanie-6/zdjecia/screen1sql.png)<br>
-![Wynik 2](zadanie-6/zdjecia/screen2sql.png)
+![](zadanie-6/zdjecia/screen1sql.png)<br>
+![](zadanie-6/zdjecia/screen2sql.png)
 
 
 5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
@@ -443,7 +443,7 @@ $$;
 COMMIT;
 ```
 
-![PostgreSQL, sesja 1 - 9000 zł](zadanie-1/zdjecia/postgresql-sesja-1.png)
+![](zadanie-1/zdjecia/postgresql-sesja-1.png)
 
 **Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
 
@@ -463,7 +463,7 @@ $$;
 COMMIT;
 ```
 
-![PostgreSQL, sesja 2 - 8000 zł](zadanie-1/zdjecia/postgresql-sesja-2.png)
+![](zadanie-1/zdjecia/postgresql-sesja-2.png)
 
 **Odczyt po obu skryptach**
 
@@ -471,7 +471,7 @@ COMMIT;
 SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
 ```
 
-![PostgreSQL, końcowa maksymalna pensja - 9000 zł](zadanie-1/zdjecia/postgresql-wynik.png)
+![](zadanie-1/zdjecia/postgresql-wynik.png)
 
 **Odpowiedź**
 
@@ -497,7 +497,7 @@ BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
 SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
 ```
 
-![Sesja 1 - pierwszy odczyt, 9000 zł](zadanie-2/zdjecia/postgresql-pierwszy-odczyt.png)
+![](zadanie-2/zdjecia/postgresql-pierwszy-odczyt.png)
 
 **Sesja 2 - aktualizacja**
 
@@ -507,7 +507,7 @@ UPDATE jobs SET max_salary = max_salary + 1000 WHERE job_title = 'Programmer';
 COMMIT;
 ```
 
-![Sesja 2 - zatwierdzenie podwyżki o 1000 zł](zadanie-2/zdjecia/postgresql-aktualizacja.png)
+![](zadanie-2/zdjecia/postgresql-aktualizacja.png)
 
 **Sesja 1 - odczyt przed i po zatwierdzeniu**
 
@@ -517,9 +517,9 @@ COMMIT;
 SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
 ```
 
-![Sesja 1 - drugi odczyt przed zatwierdzeniem, 10 000 zł](zadanie-2/zdjecia/postgresql-drugi-odczyt.png)
+![](zadanie-2/zdjecia/postgresql-drugi-odczyt.png)
 
-![Sesja 1 - odczyt po zatwierdzeniu, 10 000 zł](zadanie-2/zdjecia/postgresql-odczyt-po-commit.png)
+![](zadanie-2/zdjecia/postgresql-odczyt-po-commit.png)
 
 **Odpowiedź**
 
@@ -537,7 +537,7 @@ Niepowtarzalny odczyt. Drugi odczyt w tej samej transakcji pokazuje maksymalną 
     SELECT job_id, job_title, min_salary, max_salary FROM jobs
     WHERE min_salary = 2500;
 ```
-![Wynik 1](zadanie-3/zdjecia/screen1postgre.png)
+![](zadanie-3/zdjecia/screen1postgre.png)
 
 3. W ramach sesji nr 2 rozpocznij transakcję.
 ```sql
@@ -549,7 +549,7 @@ Niepowtarzalny odczyt. Drugi odczyt w tej samej transakcji pokazuje maksymalną 
     INSERT INTO jobs(job_id, job_title, min_salary, max_salary)
     VALUES ('WI_ELKI', 'Gym Consultation', 2500, 10000);
 ```
-![Wynik 2](zadanie-3/zdjecia/screen2postgre.png)
+![](zadanie-3/zdjecia/screen2postgre.png)
 
 5. W ramach sesji nr 2 zatwierdź transakcję.
 ```sql
@@ -561,7 +561,7 @@ Niepowtarzalny odczyt. Drugi odczyt w tej samej transakcji pokazuje maksymalną 
     SELECT job_id, job_title, min_salary, max_salary FROM jobs
     WHERE min_salary = 2500;
 ```
-![Wynik 3](zadanie-3/zdjecia/screen3postgre.png)
+![](zadanie-3/zdjecia/screen3postgre.png)
 
 7. W ramach sesji nr 1 zatwierdź transakcję.
 ```sql
@@ -573,7 +573,7 @@ Niepowtarzalny odczyt. Drugi odczyt w tej samej transakcji pokazuje maksymalną 
     SELECT job_id, job_title, min_salary, max_salary FROM jobs
     WHERE min_salary = 2500;
 ```
-![Wynik 4](zadanie-3/zdjecia/screen4postgre.png)
+![](zadanie-3/zdjecia/screen4postgre.png)
 
 9. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 W tym zadaniu zaprezentowno tak zwany "Phantom read", który polega na tym że w trakcie jednej tranzakcji dwa takie same zapytania zwracają różne wyniki, bo dane w trakcie zostają zmienione przez inną tranzakcję.
@@ -633,11 +633,11 @@ ROLLBACK;
 
 **Wyniki**
 
-![Lista blokad w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostrgeSQL_pkt4.png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostrgeSQL_pkt4.png)
 
-![Wykonanie operacji podwyższenia maksymalnej pensji na wszystkich stanowiskach w sesji 2](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt7.png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt7.png)
 
-![Komunikat w sesji nr 2 po zatwierdzeniu transakcji w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt8(sesja_nr2).png)
+![](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt8(sesja_nr2).png)
 
 **Odpowiedź**
 
@@ -695,13 +695,13 @@ COMMIT;
 
 **Wyniki**
 
-![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt4.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt4.png)
 
-![Wykonanie operacji podwyższenia maksymalnej pensji dla wszystkich stanowisk w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt5.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt5.png)
 
-![Wyświetlenie stanowisk w sesji nr 2](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt7.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt7.png)
 
-![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt10.png)
+![](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt10.png)
 
 **Odpowiedź**
 
@@ -750,8 +750,8 @@ Odczyt w sesji 2 wykonał się od razu w punkcie 7. Blokada EXCLUSIVE pozwala na
 3. Uruchom skrypt nr 1 i zaraz po nim skrypt nr 2 w ramach dwóch różnych sesji.
 4. Poczekaj, aż zostanie wyświetlony odpowiedni komunikat.
 
-![Wynik 1](zadanie-6/zdjecia/screen1postgre.png)
-![Wynik 2](zadanie-6/zdjecia/screen2postgre.png)
+![](zadanie-6/zdjecia/screen1postgre.png)
+![](zadanie-6/zdjecia/screen2postgre.png)
 
 5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
 Wystąpiło zakleszczenie. Każda transakcja czekała na zasób zablokowany przez drugą. PostgreSQL przerwał drugą transakcję i zgłosił błąd `40P01`. Pierwsza zakończyła się poleceniem `COMMIT`.
