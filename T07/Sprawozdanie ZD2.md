@@ -146,7 +146,7 @@ BEGIN
             SET salary = @min_salary
             WHERE employee_id = @emp_id;
 
-            PRINT CONCAT(@first_name, ' ', @last_name, ' – kwota podwyżki: ', @min_salary - @new_salary);
+            PRINT CONCAT(@first_name, ' ', @last_name, ' - kwota podwyżki: ', @min_salary - @new_salary);
         END
         ELSE IF @new_salary > @max_salary
         BEGIN
@@ -192,7 +192,7 @@ BEGIN
 	        SET salary = v_min_salary
 	        WHERE employee_id = NEW.employee_id;
 
-	        RAISE NOTICE '% % – kwota podwyżki: %',
+	        RAISE NOTICE '% % - kwota podwyżki: %',
 	            NEW.first_name, NEW.last_name, v_min_salary - NEW.salary;
 
 	    ELSIF NEW.salary > v_max_salary THEN
@@ -241,7 +241,7 @@ WHERE first_name LIKE 'Douglas' AND last_name LIKE 'Grant';
 
 ### Polecenie
 
-Utwórz procedurę, która zmieni stanowisko na wskazane u pracowników zatrudnionych na określonym stanowisku w określonym kraju i poprzez parametr wyjściowy zwróci liczbę zmodyfikowanych rekordów oraz – o ile to możliwe – wyświetli w tabeli emaile pracowników, których stanowisko zostało zmienione.
+Utwórz procedurę, która zmieni stanowisko na wskazane u pracowników zatrudnionych na określonym stanowisku w określonym kraju i poprzez parametr wyjściowy zwróci liczbę zmodyfikowanych rekordów oraz - o ile to możliwe - wyświetli w tabeli emaile pracowników, których stanowisko zostało zmienione.
 Dodatkowo wypisze nazwy wszystkich departamentów z danego kraju razem z listą imion i nazwisk zatrudnionych tam pracowników, których stanowisko zostało zmienione. Jeżeli w jakimś departamencie w danym kraju nie pracuje żaden pracownik na danym stanowisku, wywoła jak najwyższy priorytetowo komunikat, który nie przerwie wykonywania kodu i wypisze: "Brak pracowników na stanowisku X w departamencie Y w kraju Z!", gdzie X jest nazwą poprzedniego stanowiska, Y jest nazwą aktualnie sprawdzanego departamentu, Z jest nazwą wskazanego kraju.
 Procedura powinna weryfikować wprowadzone dane. Jeżeli podany kraj nie istnieje, wywoła wyjątek, który przerwie wykonywanie kodu i wypisze: "Brak kraju X w bazie danych!", gdzie X to nazwa wskazanego kraju. Jeżeli w podanym kraju nie ma żadnego departamentu, wywoła wyjątek, który przerwie wykonywanie kodu i wypisze: "Brak departamentów w kraju X!", gdzie X to nazwa wskazanego kraju.
 Wywołaj procedurę z parametrami Sales Manager, Sales Representative i United Kingdom (w obu konfiguracjach). Przetestuj też oba komunikaty błędów.

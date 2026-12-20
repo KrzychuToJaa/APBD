@@ -1,9 +1,9 @@
 # Zad 2
 
 1. Utwórz wyzwalacz, który przy zmianie stanowiska danego pracownika:
-    – zaktualizuje datę jego zatrudnienia w tabeli employees na jutrzejszą,
-    – zarchiwizuje dane o jego poprzednim stanowisku, tzn. doda odpowiednie informacje do tabeli job_history i ustawi datę zakończenia na dzisiejszą,
-    – sprawdzi, czy jego aktualne wynagrodzenie należy do zdefiniowanego przedziału wartości wynagrodzeń dla jego nowego stanowiska. Jeżeli jego aktualne wynagrodzenie jest niższe niż minimalna wartość przedziału, to zaktualizuje je do tej wartości oraz wypisze informację o imieniu i nazwisku pracownika i kwocie uzyskanej przez niego podwyżki. Jeżeli jego aktualne wynagrodzenie jest wyższe niż maksymalna wartość przedziału, to zaktualizuje maksymalne wynagrodzenie dla jego nowego stanowiska do wartości jego aktualnego wynagrodzenia.
+    - zaktualizuje datę jego zatrudnienia w tabeli employees na jutrzejszą,
+    - zarchiwizuje dane o jego poprzednim stanowisku, tzn. doda odpowiednie informacje do tabeli job_history i ustawi datę zakończenia na dzisiejszą,
+    - sprawdzi, czy jego aktualne wynagrodzenie należy do zdefiniowanego przedziału wartości wynagrodzeń dla jego nowego stanowiska. Jeżeli jego aktualne wynagrodzenie jest niższe niż minimalna wartość przedziału, to zaktualizuje je do tej wartości oraz wypisze informację o imieniu i nazwisku pracownika i kwocie uzyskanej przez niego podwyżki. Jeżeli jego aktualne wynagrodzenie jest wyższe niż maksymalna wartość przedziału, to zaktualizuje maksymalne wynagrodzenie dla jego nowego stanowiska do wartości jego aktualnego wynagrodzenia.
     Potwierdź działanie poprzez zmianę stanowiska Stevena Kinga na Shipping Clerk i zmianę stanowiska Douglasa Granta na President.
     Uwaga! Wyzwalacz powinien działać także przy zmianie stanowiska wielu pracowników jednocześnie.
 
@@ -34,7 +34,7 @@ BEGIN
 	        SET salary = v_min_salary
 	        WHERE employee_id = NEW.employee_id;
 	
-	        RAISE NOTICE '% % – kwota podwyżki: %',
+	        RAISE NOTICE '% % - kwota podwyżki: %',
 	            NEW.first_name, NEW.last_name, v_min_salary - NEW.salary;
 	
 	    ELSIF NEW.salary > v_max_salary THEN
@@ -128,7 +128,7 @@ BEGIN
             SET salary = @min_salary
             WHERE employee_id = @emp_id;
 
-            PRINT CONCAT(@first_name, ' ', @last_name, ' – kwota podwyżki: ', @min_salary - @new_salary);
+            PRINT CONCAT(@first_name, ' ', @last_name, ' - kwota podwyżki: ', @min_salary - @new_salary);
         END
         ELSE IF @new_salary > @max_salary
         BEGIN

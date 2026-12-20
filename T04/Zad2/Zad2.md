@@ -34,9 +34,9 @@ ORDER BY  e.first_name;
 
 ### 3. Wyświetl nazwy miast oraz ich kody lokalizacji (nazwij tę kolumnę code) w postaci 00000_KKMMM, gdzie:
 
-- 00000 – pięciocyfrowy kod pocztowy,
-- KK – kod kraju,
-- MMM – 3 ostatnie litery nazwy miasta zapisane za pomocą wielkich liter.
+- 00000 - pięciocyfrowy kod pocztowy,
+- KK - kod kraju,
+- MMM - 3 ostatnie litery nazwy miasta zapisane za pomocą wielkich liter.
 
 Wynik ogranicz do miast, których kod pocztowy składa się z dokładnie 5 cyfr.  
 

@@ -4,13 +4,13 @@ Jakub Żmijowski 254919
 
 ### 1. Utwórz nową tabelę dotyczącą odwiedzających firmę o nazwie visitors, która będzie zawierać wymienione pola:
 
-- visitor_id – klucz główny automatycznie numerowany od 100 co 10,
-- employee_id – klucz obcy do tabeli pracowników odwołujący się do danych pracownika odpowiedzialnego za odwiedzających,
-- company – nazwa firmy, którą reprezentują odwiedzający,
-- people_number – liczba osób odwiedzających,
-- parking – informacja o tym, czy odwiedzający korzystali z firmowego parkingu,
-- enter_datetime – data i godzina rozpoczęcia wizyty,
-- exit_datetime – data i godzina zakończenia wizyty.
+- visitor_id - klucz główny automatycznie numerowany od 100 co 10,
+- employee_id - klucz obcy do tabeli pracowników odwołujący się do danych pracownika odpowiedzialnego za odwiedzających,
+- company - nazwa firmy, którą reprezentują odwiedzający,
+- people_number - liczba osób odwiedzających,
+- parking - informacja o tym, czy odwiedzający korzystali z firmowego parkingu,
+- enter_datetime - data i godzina rozpoczęcia wizyty,
+- exit_datetime - data i godzina zakończenia wizyty.
 
 **Dodatkowo zadbaj o:**
 

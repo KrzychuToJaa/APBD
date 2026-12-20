@@ -40,6 +40,53 @@
 5. Jakie zjawisko zaprezentowano w tym zadaniu?
 6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
 
+**Skrypt 1 - sesja 1**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+
+DECLARE @salary NUMERIC(8, 2);
+SELECT @salary = salary FROM employees WHERE employee_id = 100;
+WAITFOR DELAY '00:00:15';
+SET @salary = @salary - 1000;
+UPDATE employees SET salary = @salary WHERE employee_id = 100;
+SELECT @salary AS salary;
+
+COMMIT;
+```
+
+![SQL Server, sesja 1 - 23 000 zł](zadanie-1/zdjecia/sql-server-sesja-1.png)
+
+**Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+
+DECLARE @salary NUMERIC(8, 2);
+SELECT @salary = salary FROM employees WHERE employee_id = 100;
+SET @salary = @salary - 2000;
+UPDATE employees SET salary = @salary WHERE employee_id = 100;
+SELECT @salary AS salary;
+
+COMMIT;
+```
+
+![SQL Server, sesja 2 - 22 000 zł](zadanie-1/zdjecia/sql-server-sesja-2.png)
+
+**Odczyt po obu skryptach**
+
+```sql
+SELECT salary FROM employees WHERE employee_id = 100;
+```
+
+![SQL Server, końcowa pensja - 23 000 zł](zadanie-1/zdjecia/sql-server-wynik.png)
+
+**Odpowiedź**
+
+Utracona aktualizacja. Skrypt 1 nadpisuje zmianę skryptu 2, więc pensja spada o 1000 zł. Minimalny poziom izolacji to `REPEATABLE READ`.
+
 ### Zadanie 2
 
 1. Przygotuj skrypt nr 1:
@@ -60,6 +107,46 @@
 4. Wyświetl pensję pracownika o identyfikatorze równym 100.
 5. Jakie zjawisko zaprezentowano w tym zadaniu?
 6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+
+**Skrypt 1 - sesja 1**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+
+SELECT salary FROM employees WHERE employee_id = 100;
+WAITFOR DELAY '00:00:15';
+SELECT salary FROM employees WHERE employee_id = 100;
+
+COMMIT;
+```
+
+![SQL Server, sesja 1 - pierwszy odczyt 23 000 zł, drugi 24 000 zł](zadanie-2/zdjecia/sql-server-sesja-1.png)
+
+**Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
+
+```sql
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+BEGIN TRANSACTION;
+
+UPDATE employees SET salary = salary + 1000 WHERE employee_id = 100;
+
+COMMIT;
+```
+
+![SQL Server, sesja 2 - komunikat o aktualizacji jednego wiersza](zadanie-2/zdjecia/sql-server-sesja-2.png)
+
+**Odczyt po obu skryptach**
+
+```sql
+SELECT salary FROM employees WHERE employee_id = 100;
+```
+
+![SQL Server, odczyt końcowy - 24 000 zł](zadanie-2/zdjecia/sql-server-wynik.png)
+
+**Odpowiedź**
+
+Niepowtarzalny odczyt. W tej samej transakcji pierwszy odczyt zwrócił 23 000 zł, a drugi 24 000 zł po zatwierdzeniu podwyżki przez sesję 2. Minimalny poziom izolacji, który temu zapobiega, to `REPEATABLE READ`.
 
 ### Zadanie 3
 
@@ -235,6 +322,59 @@ Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie
 5. Jakie zjawisko zaprezentowano w tym zadaniu?
 6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
 
+**Skrypt 1 - sesja 1**
+
+```sql
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+DO $$
+DECLARE salary jobs.max_salary%TYPE;
+BEGIN
+    SELECT max_salary INTO salary FROM jobs WHERE job_title = 'Programmer';
+    PERFORM pg_sleep(15);
+    salary = salary - 1000;
+    UPDATE jobs SET max_salary = salary WHERE job_title = 'Programmer';
+    RAISE NOTICE 'salary: %', salary;
+END;
+$$;
+
+COMMIT;
+```
+
+![PostgreSQL, sesja 1 - 9000 zł](zadanie-1/zdjecia/postgresql-sesja-1.png)
+
+**Skrypt 2 - sesja 2, podczas przerwy w skrypcie 1**
+
+```sql
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+
+DO $$
+DECLARE salary jobs.max_salary%TYPE;
+BEGIN
+    SELECT max_salary INTO salary FROM jobs WHERE job_title = 'Programmer';
+    salary = salary - 2000;
+    UPDATE jobs SET max_salary = salary WHERE job_title = 'Programmer';
+    RAISE NOTICE 'salary: %', salary;
+END;
+$$;
+
+COMMIT;
+```
+
+![PostgreSQL, sesja 2 - 8000 zł](zadanie-1/zdjecia/postgresql-sesja-2.png)
+
+**Odczyt po obu skryptach**
+
+```sql
+SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
+```
+
+![PostgreSQL, końcowa maksymalna pensja - 9000 zł](zadanie-1/zdjecia/postgresql-wynik.png)
+
+**Odpowiedź**
+
+Utracona aktualizacja. Skrypt 1 nadpisuje zmianę skryptu 2, więc maksymalna pensja spada o 1000 zł. Minimalny poziom izolacji to `REPEATABLE READ`.
+
 ### Zadanie 2
 
 1. W ramach sesji nr 1 rozpocznij transakcję.
@@ -247,6 +387,41 @@ Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie
 8. W ramach sesji nr 1 wyświetl maksymalną pensję na stanowisku Programmer.
 9. Jakie zjawisko zaprezentowano w tym zadaniu?
 10. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?
+
+**Sesja 1 - pierwszy odczyt**
+
+```sql
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
+```
+
+![Sesja 1 - pierwszy odczyt, 9000 zł](zadanie-2/zdjecia/postgresql-pierwszy-odczyt.png)
+
+**Sesja 2 - aktualizacja**
+
+```sql
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+UPDATE jobs SET max_salary = max_salary + 1000 WHERE job_title = 'Programmer';
+COMMIT;
+```
+
+![Sesja 2 - zatwierdzenie podwyżki o 1000 zł](zadanie-2/zdjecia/postgresql-aktualizacja.png)
+
+**Sesja 1 - odczyt przed i po zatwierdzeniu**
+
+```sql
+SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
+COMMIT;
+SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
+```
+
+![Sesja 1 - drugi odczyt przed zatwierdzeniem, 10 000 zł](zadanie-2/zdjecia/postgresql-drugi-odczyt.png)
+
+![Sesja 1 - odczyt po zatwierdzeniu, 10 000 zł](zadanie-2/zdjecia/postgresql-odczyt-po-commit.png)
+
+**Odpowiedź**
+
+Niepowtarzalny odczyt. Drugi odczyt w tej samej transakcji pokazuje maksymalną pensję wyższą o 1000 zł. Minimalny poziom izolacji to `REPEATABLE READ`.
 
 ### Zadanie 3
 

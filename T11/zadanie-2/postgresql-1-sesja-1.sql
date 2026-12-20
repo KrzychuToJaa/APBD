@@ -1,0 +1,2 @@
+BEGIN TRANSACTION ISOLATION LEVEL READ COMMITTED;
+SELECT max_salary FROM jobs WHERE job_title = 'Programmer';
