@@ -9,11 +9,11 @@
    #### Skrypt1
    ```sql
       BEGIN TRANSACTION;
-      SELECT e.employee_id, e.first_name, e.last_name 
+      SELECT e.employee_id, e.first_name, e.last_name, e.hire_date
       FROM employees e
       WHERE MONTH(e.hire_date) = 12;
       WAITFOR DELAY '00:00:15';
-      SELECT e.employee_id, e.first_name, e.last_name 
+      SELECT e.employee_id, e.first_name, e.last_name, e.hire_date 
       FROM employees e
       WHERE MONTH(e.hire_date) = 12;
       COMMIT TRANSACTION;
@@ -42,7 +42,7 @@
 
 4. Wyświetl wszystkich pracowników, którzy zostali zatrudnieni w grudniu.
    ```sql
-      SELECT e.employee_id, e.first_name, e.last_name 
+      SELECT e.employee_id, e.first_name, e.last_name, e.hire_date
       FROM employees e
       WHERE MONTH(e.hire_date) = 12;
    ```
