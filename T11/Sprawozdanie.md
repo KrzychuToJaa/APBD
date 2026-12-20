@@ -223,6 +223,57 @@ Na poziomie "SNAPSHOT ISOLATION".
 10. W ramach sesji nr 2 wycofaj transakcję.
 11. W którym momencie udało Ci się podwyższyć pensję wszystkich pracowników w ramach sesji nr 2?
 
+**Sesja 1**
+
+```sql
+SELECT @@SPID
+--1
+BEGIN TRAN;
+--2
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+--3
+SELECT * FROM employees WITH (TABLOCK, HOLDLOCK);
+--4
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+--8
+COMMIT;
+--9
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+```
+
+**Sesja 2**
+
+```sql
+SELECT @@SPID;
+--5
+BEGIN TRAN;
+--6
+SELECT * FROM employees;
+--7
+UPDATE employees
+SET salary = salary + 100;
+--10
+ROLLBACK;
+```
+
+**Wyniki**
+
+![Lista blokad w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt4.png)
+
+![Wykonanie operacji podwyższenia pensji pracowników w sesji nr 2](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt7.png)
+
+![Komunikat w sesji nr 2 po zatwierdzeniu transakcji w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_MS_SERVER_pkt8(sesja_nr2).png)
+
+**Odpowiedź**
+
+Aktualizacja w sesji 2 wykonała się po zatwierdzeniu transakcji w sesji 1 (punkt 8), gdy została zwolniona blokada dzielona.
+
 ### Zadanie 5
 
 1. W ramach sesji nr 1 rozpocznij transakcję.
@@ -236,6 +287,57 @@ Na poziomie "SNAPSHOT ISOLATION".
 9. W ramach sesji nr 1 wyświetl listę blokad, za które odpowiedzialna jest ta sesja.
 10. W ramach sesji nr 2 zatwierdź transakcję.
 11. W którym momencie udało Ci się wyświetlić wszystkich pracowników w ramach sesji nr 2?
+
+**Sesja 1**
+
+```sql
+SELECT @@SPID
+--1
+BEGIN TRAN;
+--2
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+--3
+SELECT * FROM employees WITH (TABLOCKX);
+--4
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+--5
+UPDATE employees
+SET salary = salary + 100;
+--8
+ROLLBACK;
+--9
+SELECT request_session_id, resource_type, request_mode, request_status
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+```
+
+**Sesja 2**
+
+```sql
+SELECT @@SPID;
+--6
+BEGIN TRAN;
+--7
+SELECT * FROM employees;
+--10
+COMMIT;
+```
+
+**Wyniki**
+
+![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt4.png)
+
+![Wykonanie polecenia wyświetlenie pracowników w sesji 2](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt7.png)
+
+![Wyświetlenie pracowników w sesji nr 2 po wycofaniu transakcji w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_MS_SERVER_pkt8(sesja_nr2).png)
+
+**Odpowiedź**
+
+Odczyt w sesji 2 wykonał się po wycofaniu transakcji w sesji 1 (punkt 8), gdy została zwolniona blokada wyłączna.
 
 ### Zadanie 6
 
@@ -493,6 +595,54 @@ Na poziomie "REPEATABLE READ".
 10. W ramach sesji nr 1 wyświetl listę wszystkich blokad.
 11. W którym momencie udało Ci się podwyższyć maksymalną pensję na wszystkich stanowiskach w ramach sesji nr 2?
 
+**Sesja 1**
+
+```sql
+SELECT pg_backend_pid() AS id_sesji;
+--1
+BEGIN TRANSACTION;
+--2
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+--3
+LOCK TABLE jobs IN SHARE MODE;
+--4
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+--8
+COMMIT;
+--10
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+```
+
+**Sesja 2**
+
+```sql
+SELECT pg_backend_pid() AS id_sesji;
+--5
+BEGIN TRANSACTION;
+--6
+SELECT * FROM jobs;
+--7
+UPDATE jobs
+SET max_salary = max_salary + 100;
+--9
+ROLLBACK;
+```
+
+**Wyniki**
+
+![Lista blokad w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostrgeSQL_pkt4.png)
+
+![Wykonanie operacji podwyższenia maksymalnej pensji na wszystkich stanowiskach w sesji 2](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt7.png)
+
+![Komunikat w sesji nr 2 po zatwierdzeniu transakcji w sesji nr 1](zadanie-4/zdjecia/Zad4/zdj4/Zad4_PostgreSQL_pkt8(sesja_nr2).png)
+
+**Odpowiedź**
+
+Aktualizacja w sesji 2 wykonała się po zatwierdzeniu transakcji w sesji 1 (punkt 8), gdy została zwolniona blokada SHARE.
+
 ### Zadanie 5
 
 1. W ramach sesji nr 1 rozpocznij transakcję.
@@ -506,6 +656,56 @@ Na poziomie "REPEATABLE READ".
 9. W ramach sesji nr 2 zatwierdź transakcję.
 10. W ramach sesji nr 1 wyświetl listę wszystkich blokad.
 11. W którym momencie udało Ci się wyświetlić wszystkie stanowiska w ramach sesji nr 2?
+
+**Sesja 1**
+
+```sql
+SELECT pg_backend_pid() AS id_sesji;
+--1
+BEGIN TRANSACTION;
+--2
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+--3
+LOCK TABLE jobs IN EXCLUSIVE MODE;
+--4
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+--5
+UPDATE jobs
+SET max_salary = max_salary + 100;
+--8
+ROLLBACK;
+--10
+SELECT pid, locktype, relation::regclass, mode, granted
+FROM pg_locks;
+```
+
+**Sesja 2**
+
+```sql
+SELECT pg_backend_pid() AS id_sesji;
+--6
+BEGIN TRANSACTION;
+--7
+SELECT * FROM jobs;
+--9
+COMMIT;
+```
+
+**Wyniki**
+
+![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt4.png)
+
+![Wykonanie operacji podwyższenia maksymalnej pensji dla wszystkich stanowisk w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt5.png)
+
+![Wyświetlenie stanowisk w sesji nr 2](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt7.png)
+
+![Lista blokad w sesji nr 1](zadanie-5/zdjecia/Zad5/zdj5/Zad5_PostgreSQL_pkt10.png)
+
+**Odpowiedź**
+
+Odczyt w sesji 2 wykonał się od razu w punkcie 7. Blokada EXCLUSIVE pozwala na zwykły SELECT.
 
 ### Zadanie 6
 
@@ -554,7 +754,7 @@ Na poziomie "REPEATABLE READ".
 ![Wynik 2](zadanie-6/zdjecia/screen2postgre.png)
 
 5. Jakie zjawisko zaprezentowano w tym zadaniu?<br>
-W tym zadaniu zaprezentowano zakleszczenie (deadlock), polega na tym że conajmniej 2 tranzakcje blokują sobie zasoby, które są wymagane do ich zakończenia przez co oczekuja na ich zwolnienie w nieskończoność. W tym przypadku SQL server przerwał to wycofując drugą tranzakcję.
+Wystąpiło zakleszczenie. Każda transakcja czekała na zasób zablokowany przez drugą. PostgreSQL przerwał drugą transakcję i zgłosił błąd `40P01`. Pierwsza zakończyła się poleceniem `COMMIT`.
 
 6. Na jakim minimalnym poziomie izolacji nie mogłoby dojść do jego wystąpienia?<br>
 Na każdym poziomie może dość do zakleszczenia, bo żaden poziom izolacji nie rozwiązuje tego problemu.

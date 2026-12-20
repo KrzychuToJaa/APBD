@@ -112,8 +112,8 @@ COMMIT;
 Lista blokad w sesji nr 1
 ![Lista blokad w sesji nr 1](zdj5/Zad5_PostgreSQL_pkt4.png)
 Wykonanie operacji podwyższenia maksymalnej pencji dla wszystkich stanowisk w sesji nr1
-![Wykonanie operacji podwyższenia maksymalnej pencji dla wszystkich stanowisk w sesji nr 1](zdj5/Zad5_MS_SERVER_pkt5.png)
+![Wykonanie operacji podwyższenia maksymalnej pencji dla wszystkich stanowisk w sesji nr 1](zdj5/Zad5_PostgreSQL_pkt5.png)
 Wyświetlenie wszytskich stanowisk w sesji nr 2
-![Wyświetlenie pracowników w sesji nr 2 po wycofaniu transkacji w sesji nr 1](zdj5/Zad5_MS_SERVER_pkt7.png)
+![Wyświetlenie stanowisk w sesji nr 2](zdj5/Zad5_PostgreSQL_pkt7.png)
 Lista blokad w sesji nr 1 po zakończeniu transakcji
 ![Lista blokad w sesji nr 1](zdj5/Zad5_PostgreSQL_pkt10.png)

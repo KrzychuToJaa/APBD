@@ -108,7 +108,7 @@ ROLLBACK;
 **Odpowiedz: W momencie zatwierdzenia transkacji w sesji nr 1 (pkt8)**
 
 Lista blokad w sesji nr 1
-![Lista blokad w sesji nr 1](zdj4/Zad4_PostgreSQL_pkt4.png)
+![Lista blokad w sesji nr 1](zdj4/Zad4_PostrgeSQL_pkt4.png)
 Wykonanie operacji podwyższenia maksymalnej pensji na wszystkich stanowiskach w sesji nr2
 ![Wykonanie operacji podwyższenia maksymalnej pensji na wszystkich stanowiskach w sesji nr2](zdj4/Zad4_PostgreSQL_pkt7.png)
 Komunikat w sesji nr 2 po zatwierdzeniu transkacji w sesji nr 1
